@@ -7,6 +7,14 @@
   flex-wrap: wrap;
 }
 
+/* Cardurile sunt mai late (200px în style.css), ca Rezervă, Editează și Șterge să încapă pe un rând.
+   Doar pe ecrane late: pe telefon, style.css le face oricum 100%. */
+@media (min-width: 769px) {
+  .card {
+    width: 240px;
+  }
+}
+
 /* Clase pe care JavaScript le pune și le scoate cu classList (sesiunea 17) */
 .epuizat {
   opacity: 0.45;
@@ -29,6 +37,7 @@
 /* Rândul cu butoanele Editează și Șterge, la baza cardului */
 .card-actions {
   display: flex;
+  flex-wrap: wrap; /* plasă de siguranță: dacă tot nu încap, trec dedesubt, nu ies din card */
   gap: 8px;
   margin-top: 4px;
 }
@@ -61,4 +70,61 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 14px;
+}
+
+/* ==========================================================================
+   Exercițiul 9 (sesiunea 19): tema luminoasă și cea întunecată.
+   Culorile stau în variabile; clasa intunecat pe body le schimbă.
+   ========================================================================== */
+
+:root {
+  --fundal: #f8fafc;
+  --text: #333333;
+  --card: #ffffff;
+  --text-slab: #64748b;
+  --meniu: #475569;
+  --formular: #f1f5f9;
+}
+
+body.intunecat {
+  --fundal: #111827;
+  --text: #f9fafb;
+  --card: #1f2937;
+  --text-slab: #94a3b8;
+  --meniu: #cbd5e1;
+  --formular: #1f2937;
+}
+
+body {
+  background-color: var(--fundal);
+  color: var(--text);
+}
+
+.header,
+.card {
+  background-color: var(--card);
+}
+
+/* În style.css titlurile au culori închise scrise direct: aici le legăm de --text */
+.evenimente h2,
+.card h3 {
+  color: var(--text);
+}
+
+/* Linkurile din meniu, textul mic din carduri și zona cu câmpul „Adaugă” */
+.nav-list a {
+  color: var(--meniu);
+}
+
+.card p {
+  color: var(--text-slab);
+}
+
+.signup-form {
+  background-color: var(--formular);
+}
+
+/* Butonul de temă din antet: nu se întinde ca butoanele de pe carduri (.btn-edit are flex: 1) */
+#buton-tema {
+  flex: none;
 }
